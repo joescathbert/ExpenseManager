@@ -1,0 +1,40 @@
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Expense Manager</title>
+        <script>
+            if (localStorage.getItem('theme') === 'dark') {
+                document.documentElement.classList.add('dark');
+            }
+        </script>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <!-- Tailwind CSS Dark Mode Configuration -->
+        <script>
+            tailwind.config = {
+                darkMode: 'class',
+                theme: { extend: {} }
+            }
+        </script>
+    </head>
+    <body class="bg-gray-100 text-black dark:bg-gray-900 dark:text-white">
+        <header class="bg-white dark:bg-black shadow">
+            <div class="container mx-auto px-4 py-6 flex justify-between items-center">
+                <h1 class="text-3xl font-bold text-gray-900 dark:text-white">Expense Manager</h1>
+                <div class="flex items-center">
+                    <a href="{{ url_for('home') }}" class="text-gray-700 dark:text-white hover:text-gray-900 dark:hover:text-gray-500 mx-4">Home</a>
+                    <a href="{{ url_for('salary') }}" class="text-gray-700 dark:text-white hover:text-gray-900 dark:hover:text-gray-500 mx-4">Salary</a>
+                    <a href="#" class="text-gray-700 dark:text-white hover:text-gray-900 dark:hover:text-gray-500 mx-4">Accounts</a>
+                    <a href="#" class="text-gray-700 dark:text-white hover:text-gray-900 dark:hover:text-gray-500 mx-4">Expenses</a>
+                    <a href="#" class="text-gray-700 dark:text-white hover:text-gray-900 dark:hover:text-gray-500 mx-4">Reports</a>
+                    <a href="#" class="text-gray-700 dark:text-white hover:text-gray-900 dark:hover:text-gray-500 mx-4">Settings</a>
+                    <button id="theme-toggle-button" class="px-4 py-2 rounded-full bg-gray-200 dark:bg-gray-800 text-xl transition duration-300">
+                    </button>
+                </div>
+            </div>
+        </header>
+        {% block content %}{% endblock %}
+    </body>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</html>
