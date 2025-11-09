@@ -1,26 +1,29 @@
+<!doctype html>
 <html lang="en">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='img/logo.svg') }}">
         <title>Expense Manager</title>
         <script>
-            if (localStorage.getItem('theme') === 'dark') {
-                document.documentElement.classList.add('dark');
-            }
+            document.documentElement.classList.toggle(  "dark",  localStorage.theme === "dark" ||    (!("theme" in localStorage) && window.matchMedia("(prefers-color-scheme: dark)").matches),);
         </script>
-        <script src="https://cdn.tailwindcss.com"></script>
-        <!-- Tailwind CSS Dark Mode Configuration -->
-        <script>
-            tailwind.config = {
-                darkMode: 'class',
-                theme: { extend: {} }
-            }
-        </script>
+
+        <!-- Tailwind CSS -->
+        <link href="{{ url_for('static', filename='css/compiled_tailwind.css') }}" rel="stylesheet">
+
+        <!-- Simple-DataTables JS -->
+        <script src="https://cdn.jsdelivr.net/npm/simple-datatables@latest"></script>
+
+
     </head>
     <body class="bg-gray-100 text-black dark:bg-gray-900 dark:text-white">
         <header class="bg-white dark:bg-black shadow">
             <div class="container mx-auto px-4 py-6 flex justify-between items-center">
-                <h1 class="text-3xl font-bold text-gray-900 dark:text-white">Expense Manager</h1>
+                <div class="flex justify-between items-center">
+                    <img src="{{ url_for('static', filename='img/logo.svg') }}" class="w-10 h-10 mx-1" alt="Home Icon">
+                    <h1 class="mx-1 text-3xl font-bold text-gray-900 dark:text-white">Expense Manager</h1>
+                </div>
                 <div class="flex items-center">
                     <a href="{{ url_for('home') }}" class="text-gray-700 dark:text-white hover:text-gray-900 dark:hover:text-gray-500 mx-4">Home</a>
                     <a href="{{ url_for('salary') }}" class="text-gray-700 dark:text-white hover:text-gray-900 dark:hover:text-gray-500 mx-4">Salary</a>
@@ -34,7 +37,8 @@
             </div>
         </header>
         {% block content %}{% endblock %}
-    </body>
 
-    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    </body>
+    {% block script %}{% endblock %}
+    <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
 </html>

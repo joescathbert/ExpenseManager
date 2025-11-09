@@ -1,14 +1,10 @@
-from flask import Flask, render_template
+from flask import Flask
 
 app = Flask(__name__)
+app.config['SECRET_KEY'] = 'mi_clave_secreta_2025_lab'
 
-@app.route('/')
-def home():
-    return render_template('home.html')
-
-@app.route('/salary')
-def salary():
-    return render_template('salary.html')
+import pages
+import api
 
 if __name__ == '__main__':
     app.run()
